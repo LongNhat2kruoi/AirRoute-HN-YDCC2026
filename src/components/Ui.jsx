@@ -1,3 +1,5 @@
+import Breeze from './Breeze';
+
 export function AirRouteLogo({ size = 42, className = '' }) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
@@ -11,10 +13,13 @@ export function AirRouteLogo({ size = 42, className = '' }) {
 
 export function SectionHeading({ eyebrow, title, description, align = 'left' }) {
   return (
-    <div className={`section-heading ${align === 'center' ? 'section-heading--center' : ''}`}>
-      {eyebrow && <div className="section-kicker">{eyebrow}</div>}
-      <h2>{title}</h2>
-      {description && <p>{description}</p>}
+    <div className="section-intro">
+      <Breeze />
+      <div className={`section-heading ${align === 'center' ? 'section-heading--center' : ''}`}>
+        {eyebrow && <div className="section-kicker">{eyebrow}</div>}
+        <h2>{title}</h2>
+        {description && <p>{description}</p>}
+      </div>
     </div>
   );
 }

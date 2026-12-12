@@ -1,122 +1,67 @@
-# AirRoute HN — YDCC 2026
+﻿# AirRoute HN — YDCC 2026
 
-AirRoute HN là một **concept prototype tương tác** cho chủ đề *Urban Air-chitects* của YDCC 2026. Dự án minh họa cách một hệ thống định tuyến có thể cân bằng thời gian di chuyển với mức phơi nhiễm PM2.5, từ đó gợi ý những hành trình dễ thở hơn cho người dân Hà Nội.
+AirRoute HN là bản mẫu tương tác cho chủ đề *Urban Air-chitects* của YDCC 2026. Người dùng có thể so sánh thời gian di chuyển và mức phơi nhiễm bụi mịn PM2.5 giữa hai tuyến đường tại Hà Nội.
 
-Đây là bản mẫu phục vụ trình diễn và thảo luận sản phẩm, chưa phải ứng dụng dẫn đường hoặc hệ thống dự báo không khí dùng trong thực tế.
+**Toàn bộ số liệu đều là mô phỏng.** Bản mẫu chạy trong trình duyệt, chưa kết nối dữ liệu quan trắc hay mô hình AI đã huấn luyện. Không dùng kết quả để dẫn đường hoặc đưa ra quyết định y tế.
 
-## Mục đích
+## Thử một hành trình
 
-AirRoute HN biến chất lượng không khí từ một chỉ số khó hành động thành một yếu tố có thể dùng khi ra quyết định di chuyển. Prototype tập trung vào ba câu hỏi:
+1. Tại **Tổng quan**, nhấn **Thử chọn lộ trình**.
+2. Chọn Cầu Giấy → Hoàn Kiếm, Thanh Xuân → Hai Bà Trưng hoặc Hà Đông → Đống Đa.
+3. Chọn giờ khởi hành (07:00, 12:00, 17:30 hoặc 22:00) và phương tiện (xe máy xăng, xe máy điện, xe buýt hoặc xe đạp).
+4. Chọn tuyến trên bản đồ hoặc thẻ so sánh. Nhấn vào điểm AQI để xem chi tiết. Biểu đồ và bảng bên dưới thể hiện dự báo PM2.5 mô phỏng trong sáu giờ tiếp theo.
 
-- Nếu đi một tuyến dài hơn một chút, người dùng có thể giảm bao nhiêu phơi nhiễm PM2.5?
-- Thời điểm khởi hành và phương tiện ảnh hưởng thế nào đến hành trình?
-- Có thể xây dựng một sản phẩm AI hướng đến sức khỏe, giao thông xanh và đô thị bền vững ra sao?
+Ví dụ, đi xe máy xăng từ Cầu Giấy đến Hoàn Kiếm lúc 07:00 mất 22 phút theo tuyến nhanh và 25 phút theo tuyến AirRoute AI. Mức phơi nhiễm mô phỏng giảm từ 22,1 xuống 14,3 µg·phút/m³, tương đương khoảng **35%**. Con số **32%** ở đầu trang là mục tiêu của dự án.
 
-## Những gì có trong prototype
+Bản mẫu còn có chế độ dành cho nhóm nhạy cảm, gợi ý di chuyển và ước tính CO₂ tránh được so với xe máy xăng. Thông báo và thao tác ghi nhận chuyến đi chỉ được mô phỏng trong phiên hiện tại.
 
-- So sánh **tuyến nhanh nhất** với **tuyến AirRoute AI ít phơi nhiễm hơn**.
-- Mô phỏng các hành trình tại Hà Nội: Cầu Giấy, Thanh Xuân và Hà Đông.
-- Chọn bốn thời điểm khởi hành: 07:00, 12:00, 17:30 và 22:00.
-- Điều chỉnh phương tiện: xe máy xăng, xe máy điện, xe buýt và xe đạp.
-- Bản đồ tuyến đường, điểm nóng AQI và biểu đồ dự báo PM2.5 trong sáu giờ.
-- Gợi ý sức khỏe, ước tính CO₂ tránh được và chế độ dành cho nhóm nhạy cảm.
-- Trang mô tả kiến trúc AI bốn lớp và lộ trình triển khai MVP trong 36 giờ.
+## Điều hướng và chuyển động
 
-## Công nghệ
+- **Kiến trúc AI** mô tả bốn lớp dự kiến, từ thu thập dữ liệu đến đánh giá tác động. **Lộ trình 36h** trình bày các giai đoạn xây dựng MVP.
+- Trên máy tính, dùng phím Tab để đến thanh điều hướng, sau đó dùng mũi tên trái/phải, Home hoặc End để chuyển trang. Trên màn hình nhỏ, mở menu ở góc phải.
+- Nút tạm dừng trên thanh đầu trang điều khiển hiệu ứng nền. Khi thiết bị bật chế độ giảm chuyển động, nền tự dừng và nút này được ẩn.
 
-- React 19 và React DOM
-- Vite 6
-- JavaScript/JSX, CSS và Tailwind CSS qua Vite plugin
-- Lucide React cho biểu tượng
-- Vitest cho unit test
-- ESLint cho kiểm tra mã nguồn
-- GitHub Actions và GitHub Pages cho CI/CD
+## Chạy trên máy cá nhân
 
-## Yêu cầu môi trường
-
-- Node.js 22 trở lên (workflow CI sử dụng Node.js 22)
-- npm 10 trở lên
-
-## Chạy dự án trên máy local
+Dùng Node.js 22.12 trở lên trong dòng 22 hoặc Node.js 24 LTS và npm đi kèm. Dự án có sẵn `package-lock.json`, không cần máy chủ backend hay khóa API.
 
 ```bash
-# 1. Tải mã nguồn
 git clone https://github.com/LongNhat2kruoi/AirRoute-HN-YDCC2026.git
 cd AirRoute-HN-YDCC2026
-
-# 2. Cài dependency
 npm ci
-
-# 3. Khởi động development server
 npm run dev
 ```
 
-Sau đó mở địa chỉ được Vite in trong terminal, thường là `http://localhost:5173`.
+Mở địa chỉ Vite in trong terminal, thường là http://localhost:5173.
 
-Nếu chỉ cần cài dependency lần đầu mà chưa có `package-lock.json` tương ứng, có thể dùng `npm install`.
+## Kiểm tra và đóng gói
 
-## Các lệnh thường dùng
+| Lệnh | Chức năng |
+| --- | --- |
+| `npm run lint` | Kiểm tra mã nguồn bằng ESLint |
+| `npm test` | Chạy Vitest để kiểm tra phép tính mô phỏng và mã hóa tiếng Việt |
+| `npm run build` | Tạo bản phát hành trong `dist/` |
+| `npm run preview` | Xem bản đã đóng gói sau khi chạy build |
 
-```bash
-npm run dev      # Chạy development server và hot reload
-npm run build    # Build bản production vào thư mục dist/
-npm run preview  # Xem thử bản build production trên local
-npm run lint     # Kiểm tra lỗi ESLint
-npm test         # Chạy unit test bằng Vitest
-```
+## Mã nguồn
 
-Trước khi tạo một bản build hoặc mở pull request, có thể chạy toàn bộ kiểm tra:
+Ứng dụng dùng React 19, Vite 6, Tailwind CSS 4, CSS và SVG. Biểu tượng sử dụng Lucide React, phông chữ Plus Jakarta Sans được đóng gói qua Fontsource.
 
-```bash
-npm run lint
-npm test
-npm run build
-```
+| Tệp | Vai trò |
+| --- | --- |
+| [App.jsx](src/App.jsx) | Bố cục, điều hướng và điều khiển nền |
+| [RouteDemo.jsx](src/components/RouteDemo.jsx), [HanoiMap.jsx](src/components/HanoiMap.jsx), [ForecastChart.jsx](src/components/ForecastChart.jsx) | So sánh hành trình, bản đồ minh họa và biểu đồ |
+| [Breeze.jsx](src/components/Breeze.jsx), [Lucian.jsx](src/components/Lucian.jsx) | Phong cảnh Hà Nội, hiệu ứng nền và tương tác điều hướng |
+| [Architecture.jsx](src/components/Architecture.jsx), [Roadmap.jsx](src/components/Roadmap.jsx) | Kiến trúc đề xuất và kế hoạch triển khai |
+| [mockData.js](src/data/mockData.js) | Dữ liệu mẫu về tuyến đường, thời điểm, phương tiện và dự báo |
+| [exposure.js](src/lib/exposure.js) | So sánh thời gian, mức phơi nhiễm và lượng CO₂ |
 
-## Cấu trúc chính
+## GitHub Pages
 
-```text
-.
-├── public/                  # Tài nguyên tĩnh, gồm favicon
-├── src/
-│   ├── components/          # Bản đồ, demo tuyến, biểu đồ, kiến trúc và roadmap
-│   ├── data/mockData.js     # Dữ liệu hành trình, thời điểm, phương tiện và dự báo mẫu
-│   ├── lib/exposure.js      # Tính AQI, thời gian, phơi nhiễm và CO₂
-│   ├── lib/exposure.test.js # Unit test cho các phép tính mô phỏng
-│   ├── App.jsx              # Điều hướng và bố cục ứng dụng
-│   └── main.jsx             # Điểm khởi động React
-├── .github/workflows/
-│   └── deploy.yml           # Lint, test, build và deploy GitHub Pages
-├── index.html
-├── package.json
-└── vite.config.js
-```
+[Workflow triển khai](.github/workflows/deploy.yml) chạy khi có thay đổi được đẩy lên `main` hoặc khi được kích hoạt thủ công. Workflow dùng Node.js 22, chạy `npm ci`, lint, kiểm thử và build trước khi triển khai `dist/`.
 
-## Dữ liệu và phạm vi sử dụng
+Để triển khai, bật GitHub Pages trong **Settings → Pages** và chọn **GitHub Actions** làm nguồn. Xem trạng thái và địa chỉ website trong bước `deploy` của [GitHub Actions](https://github.com/LongNhat2kruoi/AirRoute-HN-YDCC2026/actions/workflows/deploy.yml).
 
-Toàn bộ AQI, PM2.5, thời gian di chuyển, thời tiết, liều phơi nhiễm và kết quả sức khỏe trong ứng dụng hiện là **dữ liệu mô phỏng được khai báo trong `src/data/mockData.js`**. Ứng dụng không gọi backend, không yêu cầu API key và không thu thập vị trí, tài khoản hay thông tin cá nhân.
+## Ghi nhận nguồn giao diện
 
-Các chỉ số giảm phơi nhiễm và CO₂ chỉ nhằm minh họa cách sản phẩm có thể hoạt động; chúng không phải phép đo thực địa, dự báo vận hành hay tư vấn y khoa. Khi phát triển thành sản phẩm thật, cần thay thế dữ liệu mẫu bằng nguồn quan trắc đáng tin cậy, hiệu chuẩn mô hình và kiểm định với người dùng.
-
-## Kiến trúc ý tưởng
-
-Prototype trình bày hướng phát triển bốn lớp:
-
-1. **Thu thập và chuẩn hóa dữ liệu:** chất lượng không khí, giao thông và khí tượng.
-2. **Mô hình AI và dẫn đường:** dự báo PM2.5 theo không gian-thời gian và đề xuất tuyến.
-3. **Công dân và hoạch định:** cảnh báo cá nhân, bản đồ điểm nóng và kịch bản can thiệp.
-4. **Tác động và bền vững:** đo phơi nhiễm, đô thị bền vững và CO₂ tránh được, gắn với SDG 3, SDG 11 và SDG 13.
-
-## Triển khai GitHub Pages
-
-Workflow tại `.github/workflows/deploy.yml` được kích hoạt khi có push lên nhánh `main` hoặc chạy thủ công bằng `workflow_dispatch`. Workflow sẽ:
-
-1. Cài dependency bằng `npm ci`.
-2. Chạy `npm run lint`, `npm test` và `npm run build`.
-3. Đóng gói thư mục `dist/` và deploy bằng GitHub Pages.
-
-Để bật deploy cho một repository, vào **Settings → Pages**, chọn **GitHub Actions** làm source. Sau khi workflow chạy thành công, địa chỉ website sẽ xuất hiện trong job deploy của GitHub Actions.
-
-## Bản quyền và ngữ cảnh dự án
-
-AirRoute HN được xây dựng như một concept prototype/showcase cho YDCC 2026, với định hướng thiết kế những hành trình đô thị lành mạnh hơn tại Hà Nội.
+Thanh điều hướng và nút chọn lộ trình được chuyển sang React từ [Tabs #416](https://lucianlabs.dev/uxui-prompt/#416) và [Magnetic arrow button #002](https://lucianlabs.dev/uxui-prompt/#002) của [Lucian UX/UI Prompt](https://github.com/Seokwoooo/lucian-uxui-prompt). Các thành phần này sử dụng [giấy phép MIT của Seokwoooo](public/lucian-LICENSE.txt).
